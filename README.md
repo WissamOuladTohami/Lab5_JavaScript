@@ -200,3 +200,12 @@ Notes importantes ⚠️
 - 📄 Pagination + tri
 - 🔍 Recherche côté auteurs aussi
 
+---
+
+## 🎥 Vidéo Démonstratif :
+
+https://github.com/user-attachments/assets/97182c4a-ac7a-4f0e-b5fc-176a74307eab
+
+
+
+
