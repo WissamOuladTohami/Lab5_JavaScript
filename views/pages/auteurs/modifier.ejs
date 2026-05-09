@@ -1,0 +1,49 @@
+<%- include('../../partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1>Modifier ✏️✍️</h1>
+    <p class="muted"><%= auteur.prenom %> <%= auteur.nom %></p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="/auteurs/<%= auteur.id %>">Retour ⬅️</a>
+  </div>
+</section>
+
+<section class="card">
+  <form action="/auteurs/<%= auteur.id %>/modifier" method="post" class="form">
+    <div class="grid">
+      <label class="field">
+        <span>Prénom 😊</span>
+        <input name="prenom" required value="<%= auteur.prenom %>">
+      </label>
+
+      <label class="field">
+        <span>Nom ✨</span>
+        <input name="nom" required value="<%= auteur.nom %>">
+      </label>
+
+      <label class="field">
+        <span>Date de naissance 📅</span>
+        <input name="date_naissance" value="<%= auteur.date_naissance || '' %>">
+      </label>
+
+      <label class="field">
+        <span>Nationalité 🌍</span>
+        <input name="nationalite" value="<%= auteur.nationalite || '' %>">
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Biographie 📝</span>
+      <textarea name="biographie" rows="7"><%= auteur.biographie || '' %></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn">Enregistrer ✅</button>
+      <a class="btn btn-ghost" href="/auteurs/<%= auteur.id %>">Annuler</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../../partials/footer') %>

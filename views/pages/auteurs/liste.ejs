@@ -1,0 +1,69 @@
+<%- include('../../partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1>Auteurs ✍️</h1>
+    <p class="muted">Tous les auteurs, avec le même style sombre moderne que la page Livres.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn" href="/auteurs/ajouter">Ajouter un auteur ➕</a>
+  </div>
+</section>
+
+<section class="card">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="pill">✨ Astuce: cliquez sur un auteur pour voir ses livres</span>
+    </div>
+    <div class="toolbar-right">
+      <span class="muted"><%= (auteurs || []).length %> auteur(s)</span>
+    </div>
+  </div>
+
+  <% if (!auteurs || auteurs.length === 0) { %>
+    <div class="empty empty-inline">
+      <div class="empty-emoji" aria-hidden="true">🧑‍💻</div>
+      <h2>Aucun auteur</h2>
+      <p class="muted">Ajoutez votre premier auteur pour commencer.</p>
+      <div class="empty-actions">
+        <a class="btn" href="/auteurs/ajouter">Ajouter ➕</a>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Naissance</th>
+            <th>Nationalité</th>
+            <th class="ta-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% auteurs.forEach(a => { %>
+            <tr class="row-pop">
+              <td>
+                <a class="link" href="/auteurs/<%= a.id %>"><%= a.prenom %> <%= a.nom %></a>
+                <% if (a.biographie) { %><div class="muted small">Bio: <%= a.biographie.length > 90 ? (a.biographie.slice(0, 90) + '…') : a.biographie %></div><% } %>
+              </td>
+              <td><%= a.date_naissance || '—' %></td>
+              <td><%= a.nationalite || '—' %></td>
+              <td class="ta-right">
+                <div class="actions">
+                  <a class="btn btn-sm btn-ghost" href="/auteurs/<%= a.id %>">Détails 👀</a>
+                  <a class="btn btn-sm" href="/auteurs/<%= a.id %>/modifier">Modifier ✏️</a>
+                  <form action="/auteurs/<%= a.id %>/supprimer" method="post" class="inline" data-confirm="Supprimer cet auteur ?">
+                    <button type="submit" class="btn btn-sm btn-danger">Supprimer 🗑️</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../../partials/footer') %>

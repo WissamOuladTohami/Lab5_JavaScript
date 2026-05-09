@@ -1,0 +1,85 @@
+<%- include('../../partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1>Livres 📚</h1>
+    <p class="muted">
+      <% if (searchTerm) { %>
+        Résultats pour “<strong><%= searchTerm %></strong>”
+      <% } else { %>
+        Votre collection, en mode noir élégant.
+      <% } %>
+    </p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn" href="/livres/ajouter">Ajouter un livre ➕</a>
+  </div>
+</section>
+
+<section class="card">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="pill">✨ Astuce: utilisez la recherche en haut</span>
+    </div>
+    <div class="toolbar-right">
+      <span class="muted"><%= (livres || []).length %> livre(s)</span>
+    </div>
+  </div>
+
+  <% if (!livres || livres.length === 0) { %>
+    <div class="empty empty-inline">
+      <div class="empty-emoji" aria-hidden="true">📭</div>
+      <h2>Aucun livre</h2>
+      <p class="muted">Ajoutez votre premier livre pour commencer.</p>
+      <div class="empty-actions">
+        <a class="btn" href="/livres/ajouter">Ajouter ➕</a>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Genre</th>
+            <th>Année</th>
+            <th>Statut</th>
+            <th class="ta-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% livres.forEach(l => { %>
+            <tr class="row-pop">
+              <td>
+                <a class="link" href="/livres/<%= l.id %>"><%= l.titre %></a>
+                <% if (l.isbn) { %><div class="muted small">ISBN: <%= l.isbn %></div><% } %>
+              </td>
+              <td><%= l.auteur_prenom %> <%= l.auteur_nom %></td>
+              <td><%= l.genre || '—' %></td>
+              <td><%= l.annee_publication || '—' %></td>
+              <td>
+                <% if (l.disponible) { %>
+                  <span class="badge badge-success">Disponible ✅</span>
+                <% } else { %>
+                  <span class="badge badge-danger">Indisponible ⛔</span>
+                <% } %>
+              </td>
+              <td class="ta-right">
+                <div class="actions">
+                  <a class="btn btn-sm btn-ghost" href="/livres/<%= l.id %>">Détails 👀</a>
+                  <a class="btn btn-sm" href="/livres/<%= l.id %>/modifier">Modifier ✏️</a>
+                  <form action="/livres/<%= l.id %>/supprimer" method="post" class="inline" data-confirm="Supprimer ce livre ?">
+                    <button type="submit" class="btn btn-sm btn-danger">Supprimer 🗑️</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../../partials/footer') %>

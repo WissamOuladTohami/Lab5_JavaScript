@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+
+<section class="empty">
+  <div class="empty-emoji" aria-hidden="true">😵‍💫</div>
+  <h1><%= title || 'Erreur' %></h1>
+  <p class="muted">Code: <%= status || 500 %></p>
+  <p><%= message || 'Une erreur est survenue.' %></p>
+  <div class="empty-actions">
+    <a class="btn" href="/">Retour à l’accueil 🏠</a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

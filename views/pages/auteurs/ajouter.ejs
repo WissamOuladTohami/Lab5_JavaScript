@@ -1,0 +1,49 @@
+<%- include('../../partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1>Ajouter un auteur ➕✍️</h1>
+    <p class="muted">Même look & feel que la page Livres, mais version auteurs.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="/auteurs">Retour à la liste ⬅️</a>
+  </div>
+</section>
+
+<section class="card">
+  <form action="/auteurs/ajouter" method="post" class="form">
+    <div class="grid">
+      <label class="field">
+        <span>Prénom 😊</span>
+        <input name="prenom" required placeholder="Ex: Frank">
+      </label>
+
+      <label class="field">
+        <span>Nom ✨</span>
+        <input name="nom" required placeholder="Ex: Herbert">
+      </label>
+
+      <label class="field">
+        <span>Date de naissance 📅</span>
+        <input name="date_naissance" placeholder="YYYY-MM-DD">
+      </label>
+
+      <label class="field">
+        <span>Nationalité 🌍</span>
+        <input name="nationalite" placeholder="Ex: Américaine">
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Biographie 📝</span>
+      <textarea name="biographie" rows="6" placeholder="Quelques lignes…"></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn">Enregistrer 🚀</button>
+      <a class="btn btn-ghost" href="/auteurs">Annuler</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../../partials/footer') %>

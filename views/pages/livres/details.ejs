@@ -1,0 +1,52 @@
+<%- include('../../partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1><%= livre.titre %> 👀</h1>
+    <p class="muted"><%= livre.auteur_prenom %> <%= livre.auteur_nom %></p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="/livres">Retour ⬅️</a>
+    <a class="btn" href="/livres/<%= livre.id %>/modifier">Modifier ✏️</a>
+  </div>
+</section>
+
+<section class="card">
+  <div class="kv">
+    <div class="kv-item">
+      <div class="muted small">Genre</div>
+      <div><%= livre.genre || '—' %></div>
+    </div>
+    <div class="kv-item">
+      <div class="muted small">Année</div>
+      <div><%= livre.annee_publication || '—' %></div>
+    </div>
+    <div class="kv-item">
+      <div class="muted small">ISBN</div>
+      <div><%= livre.isbn || '—' %></div>
+    </div>
+    <div class="kv-item">
+      <div class="muted small">Disponibilité</div>
+      <div>
+        <% if (livre.disponible) { %>
+          <span class="badge badge-success">Disponible ✅</span>
+        <% } else { %>
+          <span class="badge badge-danger">Indisponible ⛔</span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <h2>Résumé 📝</h2>
+  <p class="prose"><%= livre.resume || 'Aucun résumé.' %></p>
+
+  <div class="actions actions-end">
+    <form action="/livres/<%= livre.id %>/supprimer" method="post" class="inline" data-confirm="Supprimer ce livre ?">
+      <button type="submit" class="btn btn-danger">Supprimer 🗑️</button>
+    </form>
+  </div>
+</section>
+
+<%- include('../../partials/footer') %>

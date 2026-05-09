@@ -1,0 +1,65 @@
+<%- include('../../partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1>Modifier ✏️📚</h1>
+    <p class="muted"><%= livre.titre %></p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="/livres/<%= livre.id %>">Retour ⬅️</a>
+  </div>
+</section>
+
+<section class="card">
+  <form action="/livres/<%= livre.id %>/modifier" method="post" class="form">
+    <div class="grid">
+      <label class="field">
+        <span>Titre ✨</span>
+        <input name="titre" required value="<%= livre.titre %>">
+      </label>
+
+      <label class="field">
+        <span>Auteur ✍️</span>
+        <select name="auteur_id" required>
+          <% (auteurs || []).forEach(a => { %>
+            <option value="<%= a.id %>" <%= String(a.id) === String(livre.auteur_id) ? 'selected' : '' %>>
+              <%= a.prenom %> <%= a.nom %>
+            </option>
+          <% }) %>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Année 📅</span>
+        <input name="annee_publication" inputmode="numeric" value="<%= livre.annee_publication || '' %>">
+      </label>
+
+      <label class="field">
+        <span>Genre 🧭</span>
+        <input name="genre" value="<%= livre.genre || '' %>">
+      </label>
+
+      <label class="field">
+        <span>ISBN 🧾</span>
+        <input name="isbn" value="<%= livre.isbn || '' %>">
+      </label>
+
+      <label class="field field-inline">
+        <span>Disponible ✅</span>
+        <input type="checkbox" name="disponible" <%= livre.disponible ? 'checked' : '' %>>
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Résumé 📝</span>
+      <textarea name="resume" rows="6"><%= livre.resume || '' %></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn">Enregistrer ✅</button>
+      <a class="btn btn-ghost" href="/livres/<%= livre.id %>">Annuler</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../../partials/footer') %>

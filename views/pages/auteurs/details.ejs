@@ -1,0 +1,73 @@
+<%- include('../../partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1><%= auteur.prenom %> <%= auteur.nom %> 👀</h1>
+    <p class="muted">
+      <% if (auteur.nationalite) { %><%= auteur.nationalite %> 🌍<% } %>
+      <% if (auteur.date_naissance) { %><span> · né(e) le <%= auteur.date_naissance %> 📅</span><% } %>
+    </p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="/auteurs">Retour ⬅️</a>
+    <a class="btn" href="/auteurs/<%= auteur.id %>/modifier">Modifier ✏️</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Biographie 📝</h2>
+  <p class="prose"><%= auteur.biographie || 'Aucune biographie.' %></p>
+
+  <hr class="sep">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <h2 style="margin:0;">Livres de cet auteur 📚</h2>
+    </div>
+    <div class="toolbar-right">
+      <span class="muted"><%= (livres || []).length %> livre(s)</span>
+    </div>
+  </div>
+
+  <% if (!livres || livres.length === 0) { %>
+    <div class="empty empty-inline">
+      <div class="empty-emoji" aria-hidden="true">📭</div>
+      <h3>Aucun livre</h3>
+      <p class="muted">Ajoutez un livre et associez-le à cet auteur.</p>
+      <div class="empty-actions">
+        <a class="btn" href="/livres/ajouter">Ajouter un livre ➕</a>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Genre</th>
+            <th>Année</th>
+            <th class="ta-right">Voir</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% livres.forEach(l => { %>
+            <tr class="row-pop">
+              <td><a class="link" href="/livres/<%= l.id %>"><%= l.titre %></a></td>
+              <td><%= l.genre || '—' %></td>
+              <td><%= l.annee_publication || '—' %></td>
+              <td class="ta-right"><a class="btn btn-sm btn-ghost" href="/livres/<%= l.id %>">Détails 👀</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+  <div class="actions actions-end">
+    <form action="/auteurs/<%= auteur.id %>/supprimer" method="post" class="inline" data-confirm="Supprimer cet auteur ? (et ses livres restent en base si la contrainte DB le permet)">
+      <button type="submit" class="btn btn-danger">Supprimer 🗑️</button>
+    </form>
+  </div>
+</section>
+
+<%- include('../../partials/footer') %>

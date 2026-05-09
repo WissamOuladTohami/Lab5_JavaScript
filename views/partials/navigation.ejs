@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <h2 class="brand">📚 Bibliothèque</h2>
+
+  <ul class="nav-links">
+    <li><a href="/">Accueil</a></li>
+    <li><a href="/auteurs">Auteurs</a></li>
+    <li><a href="/livres">Livres</a></li>
+  </ul>
+
+  <form class="search" action="/livres/recherche" method="get">
+    <input
+      type="text"
+      name="q"
+      placeholder="Rechercher un livre, un auteur, un genre…"
+      value="<%= typeof searchTerm !== 'undefined' ? searchTerm : '' %>"
+      autocomplete="off"
+    >
+    <button type="submit" class="btn btn-icon" aria-label="Rechercher">🔎</button>
+  </form>
+</nav>

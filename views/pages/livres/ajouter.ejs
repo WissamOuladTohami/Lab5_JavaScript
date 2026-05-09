@@ -1,0 +1,64 @@
+<%- include('../../partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1>Ajouter un livre ➕📚</h1>
+    <p class="muted">Remplissez les infos, puis validez. (Ça brille un peu, normal.)</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="/livres">Retour à la liste ⬅️</a>
+  </div>
+</section>
+
+<section class="card">
+  <form action="/livres/ajouter" method="post" class="form">
+    <div class="grid">
+      <label class="field">
+        <span>Titre ✨</span>
+        <input name="titre" required placeholder="Ex: Dune">
+      </label>
+
+      <label class="field">
+        <span>Auteur ✍️</span>
+        <select name="auteur_id" required>
+          <option value="" disabled selected>Choisir…</option>
+          <% (auteurs || []).forEach(a => { %>
+            <option value="<%= a.id %>"><%= a.prenom %> <%= a.nom %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Année 📅</span>
+        <input name="annee_publication" inputmode="numeric" placeholder="Ex: 1965">
+      </label>
+
+      <label class="field">
+        <span>Genre 🧭</span>
+        <input name="genre" placeholder="Ex: Science-fiction">
+      </label>
+
+      <label class="field">
+        <span>ISBN 🧾</span>
+        <input name="isbn" placeholder="Ex: 978...">
+      </label>
+
+      <label class="field field-inline">
+        <span>Disponible ✅</span>
+        <input type="checkbox" name="disponible" checked>
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Résumé 📝</span>
+      <textarea name="resume" rows="5" placeholder="Un petit résumé…"></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn">Enregistrer 🚀</button>
+      <a class="btn btn-ghost" href="/livres">Annuler</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../../partials/footer') %>
